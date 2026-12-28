@@ -45,6 +45,8 @@
    Package configuration info
 
 """
+from importlib.metadata import version
+
 # CONFIGURATION STUFF YOU MIGHT WANT TO CHANGE
 HUSH_WARNINGS = False
 HUSH_STATUS = False
@@ -53,5 +55,5 @@ HUSH_ALL = True
 
 # DO NOT CHANGE ANYTHING BELOW THIS LINE
 
-# this is the only place the version is set (pyproject.toml reads it from here)
-VERSION = "0.2.0"
+# the version comes from the git tag, and is recorded by versioningit when localCIDER is installed
+VERSION = version("localcider")

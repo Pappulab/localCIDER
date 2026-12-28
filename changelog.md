@@ -1,6 +1,11 @@
 # localCIDER changelog
 This file covers every version of localCIDER, with the newest first. Versions before 0.2.0 were pieced together from `docs/CHANGES.txt`, the update schedule in `docs/webpage.md` and the git history. Dates are when the version number was changed in the repository (or the date on the release tarball if that wasn't committed), so may be a few days off the PyPI release.
 
+## Unreleased
+
+* The version number now comes from the latest git tag, using versioningit, instead of being set in `src/localcider/backend/config.py`.
+* The documentation now covers everything which was on the old GitHub Pages site and is still relevant.
+
 ## 0.2.0 (December 2026)
 
 A clean-up release with no new features. kappa, Omega, delta, SCD, FCR, NCPR, hydropathy, PPII propensity, isoelectric point, molecular weight, WF complexity and LZW complexity are all unchanged.

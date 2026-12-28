@@ -75,7 +75,7 @@ These plots show the mean value of a property in overlapping windows along the s
    SeqOb.show_linearNCPR(blobLen=5)
 ```
 
-{py:meth}`.save_linearComposition` plots the local density of different types of amino acid. These are fit to a univariate spline to remove noise and make local sequence features more easily identifiable. If `plot_data=True` the raw data are plotted alongside the fit, to ensure the fit captures the relevant sequence features.
+{py:meth}`.save_linearComposition` plots the local density of different types of amino acid. These are fit to a univariate spline to remove noise and make local sequence features more easily identifiable. If `plot_data=True` the raw data are plotted alongside the fit, to ensure the fit captures the relevant sequence features. The plot always uses the default groups of amino acids. To use your own groups, calculate the values with {py:meth}`.get_linear_sequence_composition` and plot them yourself.
 
 ## Changing how plots look
 

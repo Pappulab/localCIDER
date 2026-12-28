@@ -1,0 +1,2 @@
+# fills in the version number in zip files downloaded from GitHub (see pyproject.toml)
+pyproject.toml export-subst

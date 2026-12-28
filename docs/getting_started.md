@@ -1,5 +1,7 @@
 # Getting started
 
+Once localCIDER is [installed](installation.md) it can be used in a Python script, in a Jupyter notebook, or from an interactive Python prompt (where we recommend [IPython](https://ipython.org/)).
+
 There are two main localCIDER modules:
 
 * {py:mod}`localcider.sequenceParameters` lets you calculate many different parameters, as well as show or save plots relating to a specific sequence. ***This is the main module of interest.***

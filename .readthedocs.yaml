@@ -5,6 +5,10 @@ build:
   os: ubuntu-24.04
   tools:
     python: "3.13"
+  jobs:
+    # the version number comes from the git tags, which aren't included by default
+    post_checkout:
+      - git fetch --unshallow --tags || true
 
 sphinx:
   configuration: docs/conf.py

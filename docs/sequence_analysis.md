@@ -64,7 +64,7 @@ Function | Description
 :--- | :---
 {py:meth}`.get_linear_FCR` | Fraction of charged residues
 {py:meth}`.get_linear_NCPR` | Net charge per residue
-{py:meth}`.get_linear_sigma` | Sigma, which is NCPR<sup>2</sup> / FCR
+{py:meth}`.get_linear_sigma` | Sigma, which is NCPR<sup>2</sup> / FCR. This describes the local charge asymmetry, and is used to calculate kappa.
 {py:meth}`.get_linear_hydropathy` | Kyte-Doolittle hydropathy, normalized to go from 0 to 1 [3]
 {py:meth}`.get_linear_complexity` | Sequence complexity (see below)
 

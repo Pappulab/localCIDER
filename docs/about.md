@@ -16,7 +16,7 @@ Also, make sure to cite the various studies used if you use analyses that make u
 
 Please report any bugs [on GitHub](https://github.com/Pappulab/localCIDER/issues).
 
-We'd like localCIDER to be the single-software solution for sequence analysis. To this end, if you have analysis routines you would like to be incorporated please contact us about adding these into localCIDER.
+We'd like localCIDER to be the single-software solution for sequence analysis. To this end, if you have analysis routines you would like to be incorporated please contact us about adding these into localCIDER. If you can provide us with Python code for performing the analysis this makes it much easier for us to add.
 
 ## License
 
@@ -38,3 +38,4 @@ Many people have been involved in this project. We'll try and include an up-to-d
 * David Sanders and Anastasia Repouliou (Princeton University) for the suggestion of introducing pH dependent charge analysis and bug reports
 * Alex Keely for various updates
 * John Bollinger for major updates to Python3 compatibility, bug fixes, error correction.
+* Matthew Murray for adding the Wimley-White hydrophobicity table

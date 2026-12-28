@@ -92,11 +92,17 @@ The package itself is in `src/localcider`, and the tests are in `tests`. To inst
 
     pip install -e ".[test]"
 
-Before committing changes please run the tests from the main directory (this doesn't need localCIDER to be installed) using
+Before committing changes please run the tests from the main directory using
 
     pytest
 
-The version number is set in `src/localcider/backend/config.py`, and nowhere else. To build the files uploaded to PyPI run `python -m build` (or `uv build`).
+The version number comes from the latest git tag, using [versioningit](https://versioningit.readthedocs.io/), and isn't written in any file. To make a new release, commit everything and then run (using the new version number)
+
+    git tag -a v0.2.1 -m "Version 0.2.1"
+    git push --follow-tags
+    python -m build
+
+This makes the files to upload to PyPI in `dist`. Between releases the version also includes the number of commits since the last tag and the latest commit, e.g. `0.2.0.post1+g1234abc`. If you've installed localCIDER with `pip install -e`, run that again to update the version number.
 
 The [documentation](https://localcider.readthedocs.io/) is in `docs`, and is built by Read the Docs. To build it yourself run
 

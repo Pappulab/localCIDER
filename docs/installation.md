@@ -10,11 +10,26 @@ This also installs the packages localCIDER depends on (`numpy`, `scipy`, `matplo
 
 If you encounter issues installing please [let us know](https://github.com/Pappulab/localCIDER/issues).
 
+### Windows
+
+localCIDER is installed in the same way on Windows. If you don't already have Python, install [Miniforge](https://conda-forge.org/download/) (or Anaconda), open its command prompt from the start menu, and run `pip install localcider`. You can then use localCIDER in a Jupyter notebook, or any other editor (e.g. PyCharm).
+
+### Problems installing numpy, scipy or matplotlib
+
+localCIDER itself is only Python code, so most installation issues come from one of the packages it depends on. On most computers `pip` downloads ready-made versions of these, so you don't need to install any system packages first. If `pip` tries (and fails) to build one of them instead, the easiest solution is to install them using `conda`, and then install localCIDER:
+
+    conda install -c conda-forge numpy scipy matplotlib biopython
+    pip install localcider
+
 ## Upgrading
 
 localCIDER does not automatically update, but can be updated using
 
     pip install --upgrade localcider
+
+This only updates the packages localCIDER depends on if they are too old. To make sure that nothing except localCIDER is changed use
+
+    pip install --upgrade --no-deps localcider
 
 See the [changelog](changelog.md) for what has changed in each version.
 

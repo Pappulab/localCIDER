@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=77", "versioningit>=3.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -39,9 +39,11 @@ Changelog = "https://github.com/Pappulab/localCIDER/blob/master/changelog.md"
 [tool.setuptools.packages.find]
 where = ["src"]
 
-# VERSION in config.py is the only place the version number is set
-[tool.setuptools.dynamic]
-version = { attr = "localcider.backend.config.VERSION" }
+# the version number comes from the latest git tag (e.g. v0.2.0). "git-archive" also lets localCIDER be
+# installed from a zip file downloaded from GitHub, where git fills in describe-subst (see .gitattributes)
+[tool.versioningit.vcs]
+method = "git-archive"
+describe-subst = "$Format:%(describe:tags,match=v*)$"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

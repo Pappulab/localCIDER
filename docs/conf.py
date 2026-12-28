@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+from packaging.version import Version
+
 import localcider
 
 # so Sphinx can find the extensions which are part of these docs
@@ -11,8 +13,9 @@ sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 project = "localCIDER"
 author = "Alex Holehouse and the localCIDER development team"
 copyright = "2014 - 2027, the localCIDER development team"
-version = localcider.localCIDER_version
 release = localcider.localCIDER_version
+# the last release, without the commit details added between releases (0.2.0, not 0.2.0.post1+g1234abc)
+version = Version(release).base_version
 
 extensions = [
     "localcider_docstrings",
@@ -51,6 +54,6 @@ plot_rcparams = {"savefig.bbox": "tight"}
 plot_apply_rcparams = True
 
 html_theme = "sphinx_rtd_theme"
-html_title = "localCIDER " + release
+html_title = "localCIDER " + version
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]

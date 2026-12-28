@@ -23,6 +23,8 @@
 * The ability to programmatically create analysis pipelines
 * The fact you can operate independently of the CIDER webserver
 
+It also means that lots of people can analyze lots of sequences at once without slowing down the webserver for everyone else.
+
 If there's a type of analysis you use frequently and you think other users would appreciate, we'd be happy to build this in to localCIDER.
 
 ```{toctree}
