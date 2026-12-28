@@ -32,7 +32,7 @@ test = ["pytest"]
 docs = ["sphinx", "myst-parser", "sphinx-rtd-theme"]
 
 [project.urls]
-Homepage = "http://pappulab.github.io/localCIDER/"
+Homepage = "https://localcider.readthedocs.io/"
 Source = "https://github.com/Pappulab/localCIDER"
 Changelog = "https://github.com/Pappulab/localCIDER/blob/master/changelog.md"
 

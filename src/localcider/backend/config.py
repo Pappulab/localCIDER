@@ -12,7 +12,7 @@
    !    University in St. Louis. Please see the website for citation          !
    !    information:                                                          !
    !                                                                          !
-   !    http://pappulab.github.io/localCIDER/                                 !
+   !    https://localcider.readthedocs.io/                                    !
    !                                                                          !
    !    For more information please see the Pappu lab website:                !
    !                                                                          !
@@ -54,4 +54,4 @@ HUSH_ALL = True
 # DO NOT CHANGE ANYTHING BELOW THIS LINE
 
 # this is the only place the version is set (pyproject.toml reads it from here)
-VERSION = "0.1.21"
+VERSION = "0.2.0"

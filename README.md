@@ -1,6 +1,13 @@
 # localCIDER
 
-**localCIDER** is a Python package developed by the lab of [Rohit Pappu at Washington University in St. Louis](http://pappulab.wustl.edu/) for calculating and plotting parameters associated with intrinsically disordered proteins (IDPs) and disordered regions (IDRs). **localCIDER** is the Python backend for [CIDER](http://pappulab.wustl.edu/CIDER.html) (**C**lassification of **I**ntrinsically **D**isordered **E**nsemble **R**egions) - a webserver for the calculation of many of those same properties. Essentially, localCIDER lets you run CIDER's calculations locally, allowing you to create custom analysis pipelines which do not rely on the webserver.
+[![PyPI version](https://img.shields.io/pypi/v/localcider)](https://pypi.org/project/localcider/)
+[![Python version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2FPappulab%2FlocalCIDER%2Fmaster%2Fpyproject.toml)](https://github.com/Pappulab/localCIDER/blob/master/pyproject.toml)
+[![Documentation status](https://img.shields.io/readthedocs/localcider)](https://localcider.readthedocs.io/)
+[![License](https://img.shields.io/github/license/Pappulab/localCIDER)](https://github.com/Pappulab/localCIDER/blob/master/LICENSE.txt)
+[![PyPI downloads](https://img.shields.io/pypi/dm/localcider)](https://pypistats.org/packages/localcider)
+[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.bpj.2016.11.3200-blue)](https://doi.org/10.1016/j.bpj.2016.11.3200)
+
+**localCIDER** is a Python package developed by the lab of [Rohit Pappu at Washington University in St. Louis](http://pappulab.wustl.edu/) for calculating and plotting parameters associated with intrinsically disordered proteins (IDPs) and disordered regions (IDRs). **localCIDER** is the Python backend for [CIDER](https://pappulab.wustl.edu/CIDER/) (**C**lassification of **I**ntrinsically **D**isordered **E**nsemble **R**egions) - a webserver for the calculation of many of those same properties. Essentially, localCIDER lets you run CIDER's calculations locally, allowing you to create custom analysis pipelines which do not rely on the webserver.
 
 This project was motivated by the need to rapidly and easily calculate the κ (kappa) parameter, as defined in the 2013 Das & Pappu PNAS paper [1], as well as provide a tool to easily plot a sequence on the diagram-of-states:
 
@@ -8,7 +15,16 @@ This project was motivated by the need to rapidly and easily calculate the κ (k
 
 The original method for calculating κ involved an incredibly computationally expensive Monte Carlo step (used to determine the maximally segregated sequence), whereas localCIDER makes use of a newly developed algorithm that computes κ in O(1) time. More generally, localCIDER provides a wide range of sequence analysis routines for understanding, classifying, and designing disordered proteins.
 
-For more information please [see the full documentation](http://pappulab.github.io/localCIDER/). Changes in each version are listed in the [changelog](https://github.com/Pappulab/localCIDER/blob/master/changelog.md).
+## Documentation
+
+**The full documentation is at [localcider.readthedocs.io](https://localcider.readthedocs.io/).** Good places to start are:
+
+* [Getting started](https://localcider.readthedocs.io/en/latest/getting_started.html)
+* [Sequence analysis](https://localcider.readthedocs.io/en/latest/sequence_analysis.html), which covers everything localCIDER can calculate
+* [Plotting](https://localcider.readthedocs.io/en/latest/plotting.html)
+* [Examples](https://localcider.readthedocs.io/en/latest/examples.html)
+* [API reference](https://localcider.readthedocs.io/en/latest/api/sequenceParameters.html), with a full description of every function
+* [Changelog](https://localcider.readthedocs.io/en/latest/changelog.html)
 
 ## Installation
 
@@ -82,7 +98,7 @@ Before committing changes please run the tests from the main directory (this doe
 
 The version number is set in `src/localcider/backend/config.py`, and nowhere else. To build the files uploaded to PyPI run `python -m build` (or `uv build`).
 
-The documentation is in `docs`, and is set up to be built by [Read the Docs](https://about.readthedocs.com/). To build it yourself run
+The [documentation](https://localcider.readthedocs.io/) is in `docs`, and is built by Read the Docs. To build it yourself run
 
     pip install -e ".[docs]"
     sphinx-build docs docs/_build/html

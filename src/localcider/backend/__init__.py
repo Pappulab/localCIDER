@@ -12,7 +12,7 @@
    !    University in St. Louis. Please see the website for citation          !
    !    information:                                                          !
    !                                                                          !
-   !    http://pappulab.github.io/LocalCIDER/                                 !
+   !    https://localcider.readthedocs.io/                                    !
    !                                                                          !
    !    For more information please see the Pappu lab website:                !
    !                                                                          !
