@@ -1,20 +1,38 @@
-localCIDER
-==========
+# localCIDER
 
-localCIDER is the Python backend for CIDER developed by the Pappu lab at Washington University in St. Louis.
+**localCIDER** is a Python package developed by the lab of [Rohit Pappu at Washington University in St. Louis](http://pappulab.wustl.edu/) for calculating and plotting parameters associated with intrinsically disordered proteins (IDPs) and disordered regions (IDRs). **localCIDER** is the Python backend for [CIDER](http://pappulab.wustl.edu/CIDER.html) (**C**lassification of **I**ntrinsically **D**isordered **E**nsemble **R**egions) - a webserver for the calculation of many of those same properties. Essentially, localCIDER lets you run CIDER's calculations locally, allowing you to create custom analysis pipelines which do not rely on the webserver.
 
-For more information please
-[see the documentation](http://pappulab.github.io/localCIDER/).
+This project was motivated by the need to rapidly and easily calculate the κ (kappa) parameter, as defined in the 2013 Das & Pappu PNAS paper [1], as well as provide a tool to easily plot a sequence on the diagram-of-states:
 
-localCIDER was written by Alex Holehouse and James Ahad in the [Pappu Lab](http://pappulab.wustl.edu/).
+<img src="https://pappulab.wustl.edu/img/phase_diagram_small.png" width="400" alt="Diagram of states">
 
-While Alex has since left the Pappu lab, he continues to maintain localCIDER - for now, please address all questions [to him](http://www.holehouse.wustl.edu).
+The original method for calculating κ involved an incredibly computationally expensive Monte Carlo step (used to determine the maximally segregated sequence), whereas localCIDER makes use of a newly developed algorithm that computes κ in O(1) time. More generally, localCIDER provides a wide range of sequence analysis routines for understanding, classifying, and designing disordered proteins.
 
+For more information please [see the full documentation](http://pappulab.github.io/localCIDER/). Changes in each version are listed in the [changelog](https://github.com/Pappulab/localCIDER/blob/master/changelog.md).
 
-Nardini
-=======
+## Installation
 
-### NB: Nardini installation required
+To install run
+
+    pip install localcider
+
+We strongly recommend installing localCIDER in a `conda` environment (or a `virtualenv`). localCIDER needs Python 3.9 or newer, and `numpy`, `scipy`, `matplotlib` and `biopython` are installed with it.
+
+## Usage
+
+    from localcider.sequenceParameters import SequenceParameters
+
+    # create a SequenceParameters object with your amino acid sequence
+    SeqOb = SequenceParameters("DAEFRHDSGYEVHHQKLVFFAEDVGSNKGAIIGLMVGGVV")
+
+    # calculate kappa, and save a diagram-of-states plot
+    SeqOb.get_kappa()
+    SeqOb.save_phaseDiagramPlot('my_snazzy_plot.png')
+
+## Nardini
+
+**NB: Nardini installation required**
+
 To use nardini analysis described below, one must install nardini 'manually' - i.e. as of version 0.1.21 localCIDER does not enforce a hard dependency of nardini during installation. Nardini can be installed by running:
 
 	pip install nardini 
@@ -48,21 +66,39 @@ In addition to `save_zscoresAndPlots`, LocalCIDER also integrates a couple other
 
 It should be noted that:
 
-1. `save_zscoreAndPlots` is a convenience function which performs and exports the Nardini analysis in a single step. This method call produces a ZIP file that will contain the file `sequences.tsv` (the sequences analyzed). For every sequence contained within the input file, 4 additional files will also be generated and included in the ZIP file: `regular-<seq_name>.png` (the plot of the Nardini matrix of the original sequence); `scrambled-<seq_name>.png` (the plot of the Nardini matrix of the closest matching scrambled sequence); `zscore-original-sequence-<seq_name>.tsv` (the text file corresponding to the z-score matrix of the original sequence); and, `zscore-scrambled-sequence-<seq_name>.tsv` (the text file corresponding to the z-score matrix of the scrambled sequence). Contextually, this function encapsulates the functions of items 2 and 3 while also exporting them into a ZIP file.
+1. `save_zscoresAndPlots` is a convenience function which performs and exports the Nardini analysis in a single step. This method call produces a ZIP file that will contain the file `sequences.tsv` (the sequences analyzed). For every sequence contained within the input file, 4 additional files will also be generated and included in the ZIP file: `regular-<seq_name>.png` (the plot of the Nardini matrix of the original sequence); `scrambled-<seq_name>.png` (the plot of the Nardini matrix of the closest matching scrambled sequence); `zscore-original-sequence-<seq_name>.tsv` (the text file corresponding to the z-score matrix of the original sequence); and, `zscore-scrambled-sequence-<seq_name>.tsv` (the text file corresponding to the z-score matrix of the scrambled sequence). Contextually, this function encapsulates the functions of items 2 and 3 while also exporting them into a ZIP file.
 2. `calculate_zscore` is meant for performing the Nardini analysis and using the output in another method. A Python dictionary is returned containing the relevant matrices and objects. No plots are generated.
 3. `plot_nardini_zscores` is meant for plotting and saving images of the Nardini analysis (i.e. matrices) that were previously generated.
 
+## Development
 
-## Running tests
-Before committing changes please run tests as
+The package itself is in `src/localcider`, and the tests are in `tests`. To install localCIDER from a copy of this repository, so that changes to the code are used straight away, run
 
-	cd localcider/tests
-	python runtests.py
+    pip install -e ".[test]"
 
-Note that subsets of tests can be run by editing `runtests.py` as needed.
+Before committing changes please run the tests from the main directory (this doesn't need localCIDER to be installed) using
 
-Alternatively one can run
+    pytest
 
-	pytest -vv
+The version number is set in `src/localcider/backend/config.py`, and nowhere else. To build the files uploaded to PyPI run `python -m build` (or `uv build`).
 
-To run all tests
+The documentation is in `docs`, and is set up to be built by [Read the Docs](https://about.readthedocs.com/). To build it yourself run
+
+    pip install -e ".[docs]"
+    sphinx-build docs docs/_build/html
+
+## About
+
+**localCIDER** was written by Alex Holehouse and James Ahad in the [Pappu Lab](http://pappulab.wustl.edu/). While Alex has since left the Pappu lab, he continues to maintain localCIDER - for now, please address all questions and bug reports [to him](http://www.holehouse.wustl.edu). Please cite localCIDER (and CIDER) as:
+
+A.S. Holehouse, R.K. Das, J.N. Ahad, M.O.G. Richardson, R.V. Pappu (2017) CIDER: Resources to analyze sequence-ensemble relationships of intrinsically disordered proteins. Biophysical Journal, 112: 16-21
+
+Also, make sure to cite the various studies used if you use analyses that make use of other datasets (e.g. PPII propensity, charge patterning, proline patterning, hydrophobicity etc.).
+
+## License
+
+localCIDER is free software, released under the GNU General Public License, version 3 or (at your option) any later version. See `LICENSE.txt` for the full text.
+
+## References
+
+[1] [Conformations of intrinsically disordered proteins are influenced by linear sequence distributions of oppositely charged residues](http://www.pnas.org/content/110/33/13392.short). R.K. Das & R.V. Pappu (2013) PNAS **110**, 33, pp13392–13397.

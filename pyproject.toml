@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localcider"
+description = "Tools for calculating sequence properties of disordered proteins [from the Pappu Lab at Washington University in St. Louis]"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE.txt"]
+authors = [
+    { name = "Alex Holehouse", email = "alex.holehouse@wustl.edu" },
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# nardini is optional and not listed here, because it needs an old version of scipy (see README.md)
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "scipy",
+    "biopython",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+docs = ["sphinx", "myst-parser", "sphinx-rtd-theme"]
+
+[project.urls]
+Homepage = "http://pappulab.github.io/localCIDER/"
+Source = "https://github.com/Pappulab/localCIDER"
+Changelog = "https://github.com/Pappulab/localCIDER/blob/master/changelog.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# VERSION in config.py is the only place the version number is set
+[tool.setuptools.dynamic]
+version = { attr = "localcider.backend.config.VERSION" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# test the code in src/, even if another version of localcider is installed
+pythonpath = ["src"]

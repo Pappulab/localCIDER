@@ -59,8 +59,7 @@ docs/_build/
 # local stuff
 wang_landau/
 *.fasta 
-tmpfiles/*
-localcider/tests/tmpfiles/*
+tmpfiles/
 
 .DS_store
 MANIFEST
@@ -70,8 +69,6 @@ old_README.txt
 output.html
 tst*
 
-# this doesnt work yet :-(
-localcider/tests/runtests_py3.py
 UPDATE_LOCALLY.sh
 code/
 	
